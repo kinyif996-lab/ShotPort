@@ -1,0 +1,449 @@
+{
+  "version": "sony-log-resolve-fl23-v315",
+  "description": "Removed s709 look; retained Resolve Fujifilm 3513DI as requested.",
+  "input": "User-confirmed full-range S-Log3 / S-Gamut3.Cine.",
+  "sources": [
+    {
+      "key": "fuji-chrome",
+      "name": "C.CHROME",
+      "family": "富士",
+      "sourceName": "富士官方 · Classic Chrome · F-Log2 适配",
+      "sourceType": "Fujifilm official F-Log2/F-Gamut LUT",
+      "sourceFile": "artifacts/slog3-trial/resources/fujifilm/gfx-eterna-55-3d-lut-v110/65Grid/F-Log2/FLog2_to_CLASSIC-CHROME_65grid_V.1.00.cube",
+      "sourceSHA256": "43f7fc5f262eaa2525c0de805ad7fa50f5b77d85873840ae48ab2a07a6b36ff9",
+      "input": "S-Log3 / S-Gamut3.Cine",
+      "output": "linear sRGB, 65 grid",
+      "officialName": "CLASSIC-CHROME",
+      "sourceURL": "https://www.fujifilm-x.com/en-us/support/download/lut/",
+      "chain": "SLog3 decode -> linear S-Gamut3.Cine to F-Gamut -> FLog2 -> official cube",
+      "outputGammaAssumption": 2.2
+    },
+    {
+      "key": "fuji-neg",
+      "name": "C.NEG.",
+      "family": "富士",
+      "sourceName": "富士官方 · Classic Negative · F-Log2 适配",
+      "sourceType": "Fujifilm official F-Log2/F-Gamut LUT",
+      "sourceFile": "artifacts/slog3-trial/resources/fujifilm/gfx-eterna-55-3d-lut-v110/65Grid/F-Log2/FLog2_to_CLASSIC-Neg._65grid_V.1.00.cube",
+      "sourceSHA256": "f890a58d2ae278703aa09e73d6037a32cb925a6d90414292da7675e12b7dd3c9",
+      "input": "S-Log3 / S-Gamut3.Cine",
+      "output": "linear sRGB, 65 grid",
+      "officialName": "CLASSIC-Neg.",
+      "sourceURL": "https://www.fujifilm-x.com/en-us/support/download/lut/",
+      "chain": "SLog3 decode -> linear S-Gamut3.Cine to F-Gamut -> FLog2 -> official cube",
+      "outputGammaAssumption": 2.2
+    },
+    {
+      "key": "fl2",
+      "name": "FL2",
+      "family": "Sony",
+      "sourceName": "A7C II ST→FL2 六场景显示域拟合",
+      "sourceType": "display-domain ST-to-FL residual fitted from six A7C2 camera comparison sheets",
+      "sourceFile": "fl2.cube",
+      "sourceSHA256": "287e2a00d05fd407d105a45cc2d1845bdd7d6617e1ac6ea5780206b2dc1ac5ec",
+      "input": "linear sRGB normalized S709 base",
+      "chain": "SLog3 -> corrected S709 linear -> encoded sRGB -> ST-to-FL residual -> linear sRGB",
+      "validation": {
+        "degree": 2,
+        "ridge": 1e-05,
+        "heldoutMeanDeltaE2000": 4.04253093401591,
+        "heldoutMeanRGBMAE": 0.032843487337231636
+      },
+      "selectedModel": {
+        "degree": 2,
+        "ridge": 1e-05
+      },
+      "limitations": "Approximation over S709 base, not a full Adobe DCP RAW renderer or official Sony LUT."
+    },
+    {
+      "key": "fl3",
+      "name": "FL3",
+      "family": "Sony",
+      "sourceName": "A7C II ST→FL3 六场景显示域拟合",
+      "sourceType": "display-domain ST-to-FL residual fitted from six A7C2 camera comparison sheets",
+      "sourceFile": "fl3.cube",
+      "sourceSHA256": "0492f515218f26f64f356348b085b858c50161d588bed03024e4e4c022fcbcfa",
+      "input": "linear sRGB normalized S709 base",
+      "chain": "SLog3 -> corrected S709 linear -> encoded sRGB -> ST-to-FL residual -> linear sRGB",
+      "validation": {
+        "degree": 3,
+        "ridge": 0.1,
+        "heldoutMeanDeltaE2000": 4.606743613878886,
+        "heldoutMeanRGBMAE": 0.03903668808440367
+      },
+      "selectedModel": {
+        "degree": 3,
+        "ridge": 0.1
+      },
+      "limitations": "Approximation over S709 base, not a full Adobe DCP RAW renderer or official Sony LUT."
+    },
+    {
+      "key": "resolve-cine-plus-709",
+      "name": "Sony Cine+709",
+      "family": "Sony",
+      "sourceName": "DaVinci Resolve 自带 · Sony LookProfile",
+      "sourceType": "sony-direct",
+      "sourceFile": "SLog3SGamut3.CineToCine+709.cube",
+      "sourceSHA256": "286d5eaa3e4f5f46ccc9119c2594c59c7b0502cb140941dd6c01aeb08474ec94",
+      "input": "S-Log3 / S-Gamut3.Cine",
+      "output": "linear sRGB, 65 grid",
+      "chain": "encoded SLog3 SGamut3.Cine -> Sony LookProfile cube -> Gamma 2.4 display decode",
+      "outputGammaAssumption": 2.4,
+      "sourceLocation": "/Library/Application Support/Blackmagic Design/DaVinci Resolve/LUT/Sony"
+    },
+    {
+      "key": "resolve-kodak-2383",
+      "name": "Resolve Kodak 2383",
+      "family": "印片",
+      "sourceName": "DaVinci Resolve 自带 · Rec.709 Kodak 2383 D65",
+      "sourceType": "film-cineon",
+      "sourceFile": "Rec709 Kodak 2383 D65.cube",
+      "sourceSHA256": "d315680d7c6c84a941dc41c8c9fea7afe0007c58811bc6f008edc56c15057b60",
+      "input": "S-Log3 / S-Gamut3.Cine",
+      "output": "linear sRGB, 65 grid",
+      "chain": "SLog3 decode -> linear SGamut3.Cine to Rec.709 -> Cineon -> Resolve Film Look -> Gamma 2.4 display decode",
+      "outputGammaAssumption": 2.4,
+      "sourceLocation": "/Library/Application Support/Blackmagic Design/DaVinci Resolve/LUT/Film Looks"
+    },
+    {
+      "key": "resolve-fuji-3513di",
+      "name": "Resolve Fuji 3513DI",
+      "family": "印片",
+      "sourceName": "DaVinci Resolve 自带 · Rec.709 Fujifilm 3513DI D65",
+      "sourceType": "film-cineon",
+      "sourceFile": "Rec709 Fujifilm 3513DI D65.cube",
+      "sourceSHA256": "ec0be2eeae3aff24bf35ce43720257eb9c7af3677a221dfd9ec0a916d60f30d1",
+      "input": "S-Log3 / S-Gamut3.Cine",
+      "output": "linear sRGB, 65 grid",
+      "chain": "SLog3 decode -> linear SGamut3.Cine to Rec.709 -> Cineon -> Resolve Film Look -> Gamma 2.4 display decode",
+      "outputGammaAssumption": 2.4,
+      "sourceLocation": "/Library/Application Support/Blackmagic Design/DaVinci Resolve/LUT/Film Looks"
+    }
+  ],
+  "resources": [
+    {
+      "name": "log-base",
+      "sha256": "7764c27f690d9e3fc3a0d438cb64152bb37335e2294936e5594e701ad8c4de5a",
+      "bytes": 9062698
+    },
+    {
+      "name": "log-fuji-chrome",
+      "sha256": "2a4d3d245b24d5674ad098dd52bfbd9d7c9781764cb644ef0e3dff439cf4fdb5",
+      "bytes": 9062698
+    },
+    {
+      "name": "standard-fuji-chrome",
+      "sha256": "6b28e4d8415ae38a702b661d02e1140cf50ebd0c259e616a32cba7250de95074",
+      "bytes": 9062701
+    },
+    {
+      "name": "log-fuji-neg",
+      "sha256": "754f75d39ade0a9886a3b28c3aba07f3a17074567e2c8203d6e60cc9c1668642",
+      "bytes": 9062698
+    },
+    {
+      "name": "standard-fuji-neg",
+      "sha256": "9dd43c79c21af0555bffa6c60855fcab6f4ee263a35d939914c2b54615d29e47",
+      "bytes": 9062701
+    },
+    {
+      "name": "log-fl2",
+      "sha256": "012b457a5a85a50cc71d543a1996cd5dc73983dacbd0bd094f040e83d0b609b7",
+      "bytes": 9062698
+    },
+    {
+      "name": "standard-fl2",
+      "sha256": "765d839be834f3ac6e7961039e3cdc3449c6fd30ff45b57c2ed3b7e2cb7c5fa2",
+      "bytes": 9062701
+    },
+    {
+      "name": "log-fl3",
+      "sha256": "63b884c9c7d64633021449c893062bc3a4a05de7ab34af45e95c72657ff47c4b",
+      "bytes": 9062698
+    },
+    {
+      "name": "standard-fl3",
+      "sha256": "9035e06e20c18d469349d2eadce9321b943cb9965956d20b21d56515c345677e",
+      "bytes": 9062701
+    },
+    {
+      "name": "log-resolve-cine-plus-709",
+      "sha256": "fd77b4f035690b2aef441c45a324b272283722fa2402088cee6b92b8762823b7",
+      "bytes": 9062698
+    },
+    {
+      "name": "standard-resolve-cine-plus-709",
+      "sha256": "8d2c7cc4f1e695766eaa1ffaefa3548955eb0a31cbf08a621b5d47969e5ce505",
+      "bytes": 9062701
+    },
+    {
+      "name": "log-resolve-kodak-2383",
+      "sha256": "80e39ecd68877709431ecb64df26ce6ef60947bfc15690c8e9dba79446fdeda4",
+      "bytes": 9062698
+    },
+    {
+      "name": "standard-resolve-kodak-2383",
+      "sha256": "270d859c7916d2da1e79eb7b6a3100a227d631126b0571ec284eda66d2ac047a",
+      "bytes": 9062701
+    },
+    {
+      "name": "log-resolve-fuji-3513di",
+      "sha256": "cc3666c5c9bef9cbad779c2dce578a4be45229557d187b0194141c407c451e8d",
+      "bytes": 9062698
+    },
+    {
+      "name": "standard-resolve-fuji-3513di",
+      "sha256": "f6547201a7908d888c7ec63613b7e3b4cfca40a1885a14f1d0ed66d346f74185",
+      "bytes": 9062701
+    }
+  ],
+  "validation": {
+    "checks": [
+      {
+        "source": "Sample63",
+        "look": "fuji-chrome",
+        "meanCodeError": 0.19367844185625366,
+        "p99CodeError": 0.6850574257603451,
+        "maxCodeError": 4.321603515370411
+      },
+      {
+        "source": "Sample63",
+        "look": "fuji-neg",
+        "meanCodeError": 0.2169598457922109,
+        "p99CodeError": 0.8494387928687491,
+        "maxCodeError": 1.419585412424156
+      },
+      {
+        "source": "Sample63",
+        "look": "fl2",
+        "meanCodeError": 0.08964085537985018,
+        "p99CodeError": 0.27412626617102026,
+        "maxCodeError": 0.8245098329333512
+      },
+      {
+        "source": "Sample63",
+        "look": "fl3",
+        "meanCodeError": 0.07328267042023229,
+        "p99CodeError": 0.2235990703389018,
+        "maxCodeError": 3.08467145610867
+      },
+      {
+        "source": "Sample63",
+        "look": "resolve-cine-plus-709",
+        "meanCodeError": 0.14074041597741077,
+        "p99CodeError": 0.3823560657986906,
+        "maxCodeError": 0.8120216050606356
+      },
+      {
+        "source": "Sample63",
+        "look": "resolve-kodak-2383",
+        "meanCodeError": 0.186540273659876,
+        "p99CodeError": 0.958367938069117,
+        "maxCodeError": 24.443937413845447
+      },
+      {
+        "source": "Sample63",
+        "look": "resolve-fuji-3513di",
+        "meanCodeError": 0.19238580719734927,
+        "p99CodeError": 1.4123405332688264,
+        "maxCodeError": 25.719528156179813
+      },
+      {
+        "source": "Sample64",
+        "look": "fuji-chrome",
+        "meanCodeError": 0.19240812414714367,
+        "p99CodeError": 0.6972531349976998,
+        "maxCodeError": 9.12698705318695
+      },
+      {
+        "source": "Sample64",
+        "look": "fuji-neg",
+        "meanCodeError": 0.22426544059320222,
+        "p99CodeError": 0.9070398991574102,
+        "maxCodeError": 1.6520130748922444
+      },
+      {
+        "source": "Sample64",
+        "look": "fl2",
+        "meanCodeError": 0.08480334187521389,
+        "p99CodeError": 0.25953830133202743,
+        "maxCodeError": 0.6248364124763914
+      },
+      {
+        "source": "Sample64",
+        "look": "fl3",
+        "meanCodeError": 0.07668972927977076,
+        "p99CodeError": 0.2342620123087159,
+        "maxCodeError": 0.8112034643544952
+      },
+      {
+        "source": "Sample64",
+        "look": "resolve-cine-plus-709",
+        "meanCodeError": 0.14102231171354446,
+        "p99CodeError": 0.4464932217090101,
+        "maxCodeError": 0.9302820308306095
+      },
+      {
+        "source": "Sample64",
+        "look": "resolve-kodak-2383",
+        "meanCodeError": 0.22306369816744967,
+        "p99CodeError": 1.2709127749430178,
+        "maxCodeError": 30.19426155201049
+      },
+      {
+        "source": "Sample64",
+        "look": "resolve-fuji-3513di",
+        "meanCodeError": 0.24103054635638868,
+        "p99CodeError": 2.250885563315121,
+        "maxCodeError": 30.437663371605097
+      },
+      {
+        "source": "Sample65",
+        "look": "fuji-chrome",
+        "meanCodeError": 0.1812038163929028,
+        "p99CodeError": 0.6625065982994865,
+        "maxCodeError": 4.430058683888543
+      },
+      {
+        "source": "Sample65",
+        "look": "fuji-neg",
+        "meanCodeError": 0.2140900201759696,
+        "p99CodeError": 0.8371069467278813,
+        "maxCodeError": 1.550247282570854
+      },
+      {
+        "source": "Sample65",
+        "look": "fl2",
+        "meanCodeError": 0.0847263884326064,
+        "p99CodeError": 0.2764843080904552,
+        "maxCodeError": 0.5501936492107966
+      },
+      {
+        "source": "Sample65",
+        "look": "fl3",
+        "meanCodeError": 0.07499202043327438,
+        "p99CodeError": 0.2469141806582685,
+        "maxCodeError": 0.6543719260998372
+      },
+      {
+        "source": "Sample65",
+        "look": "resolve-cine-plus-709",
+        "meanCodeError": 0.1254855235829619,
+        "p99CodeError": 0.3749440435618166,
+        "maxCodeError": 0.7757185636336977
+      },
+      {
+        "source": "Sample65",
+        "look": "resolve-kodak-2383",
+        "meanCodeError": 0.20366425811840083,
+        "p99CodeError": 0.9221237194086382,
+        "maxCodeError": 18.437427272974677
+      },
+      {
+        "source": "Sample65",
+        "look": "resolve-fuji-3513di",
+        "meanCodeError": 0.20090164022458384,
+        "p99CodeError": 1.1834380702117013,
+        "maxCodeError": 18.594198563585334
+      },
+      {
+        "source": "Sample66",
+        "look": "fuji-chrome",
+        "meanCodeError": 0.12112232405389178,
+        "p99CodeError": 0.6154426283090617,
+        "maxCodeError": 9.823741188820104
+      },
+      {
+        "source": "Sample66",
+        "look": "fuji-neg",
+        "meanCodeError": 0.12292907448278105,
+        "p99CodeError": 0.7229680949038002,
+        "maxCodeError": 5.083635947284493
+      },
+      {
+        "source": "Sample66",
+        "look": "fl2",
+        "meanCodeError": 0.07302894702784424,
+        "p99CodeError": 0.26000506332495016,
+        "maxCodeError": 1.5369268096663378
+      },
+      {
+        "source": "Sample66",
+        "look": "fl3",
+        "meanCodeError": 0.06948448965868938,
+        "p99CodeError": 0.23514511379926245,
+        "maxCodeError": 1.4988317861013354
+      },
+      {
+        "source": "Sample66",
+        "look": "resolve-cine-plus-709",
+        "meanCodeError": 0.0761491258852968,
+        "p99CodeError": 0.38115657564124916,
+        "maxCodeError": 1.3735978923598415
+      },
+      {
+        "source": "Sample66",
+        "look": "resolve-kodak-2383",
+        "meanCodeError": 0.14980096452897826,
+        "p99CodeError": 1.2630570615114738,
+        "maxCodeError": 54.8546505624181
+      },
+      {
+        "source": "Sample66",
+        "look": "resolve-fuji-3513di",
+        "meanCodeError": 0.17427963532353768,
+        "p99CodeError": 1.824831634457809,
+        "maxCodeError": 44.69528162995977
+      },
+      {
+        "source": "Sample67",
+        "look": "fuji-chrome",
+        "meanCodeError": 0.1977066564886121,
+        "p99CodeError": 0.7373131284315837,
+        "maxCodeError": 5.846797299974062
+      },
+      {
+        "source": "Sample67",
+        "look": "fuji-neg",
+        "meanCodeError": 0.19285418882056607,
+        "p99CodeError": 0.6803569004724486,
+        "maxCodeError": 1.6053500355031625
+      },
+      {
+        "source": "Sample67",
+        "look": "fl2",
+        "meanCodeError": 0.09444226179170039,
+        "p99CodeError": 0.2767656424638405,
+        "maxCodeError": 0.7044645130575049
+      },
+      {
+        "source": "Sample67",
+        "look": "fl3",
+        "meanCodeError": 0.0754165102851083,
+        "p99CodeError": 0.23707980792651645,
+        "maxCodeError": 1.192681047280001
+      },
+      {
+        "source": "Sample67",
+        "look": "resolve-cine-plus-709",
+        "meanCodeError": 0.14906856453563552,
+        "p99CodeError": 0.4450162844271415,
+        "maxCodeError": 1.0999633345091944
+      },
+      {
+        "source": "Sample67",
+        "look": "resolve-kodak-2383",
+        "meanCodeError": 0.11325943477863115,
+        "p99CodeError": 0.7059881948555196,
+        "maxCodeError": 25.04108457428888
+      },
+      {
+        "source": "Sample67",
+        "look": "resolve-fuji-3513di",
+        "meanCodeError": 0.1149152937720439,
+        "p99CodeError": 0.7052744584286466,
+        "maxCodeError": 27.330348811932613
+      }
+    ]
+  }
+}
