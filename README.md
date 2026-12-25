@@ -1,5 +1,7 @@
 # ShotPort
 
+![ShotPort 在 iPhone 上显示相机状态、原图下载进度和照片调色界面](docs/shotport.png)
+
 ShotPort 是一款为 Sony α7C II（A7C2）设计的 iPhone 应用。拍摄结束后，你可以在手机上浏览相机存储卡，挑出想要的照片和视频，通过 Wi-Fi 或 USB 将原文件直接导入系统相册。
 
 **版本 3.84（162） · iOS 26 及以上 · Swift / SwiftUI**
