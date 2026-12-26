@@ -14,3 +14,6 @@ build/
 *.pem
 .env*
 __pycache__/
+
+# Vendor LUTs: download from the manufacturer, do not redistribute
+*.cube
